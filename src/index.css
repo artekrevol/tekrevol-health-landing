@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-ink bg-white antialiased;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+}
+
+@layer components {
+  /* ----- layout ----- */
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-7;
+  }
+
+  /* ----- buttons (40px pill) ----- */
+  .btn {
+    @apply inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-pill font-display text-[15px] font-bold;
+    padding: 15px 26px;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      background 0.18s ease;
+  }
+  .btn-primary {
+    @apply bg-orange text-white shadow-btn;
+  }
+  .btn-primary:hover {
+    @apply bg-orangeHover shadow-btnHover;
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    @apply border-[1.5px] bg-transparent text-white;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .btn-ghost:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .btn-arrow svg {
+    transition: transform 0.18s ease;
+  }
+  .btn-arrow:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* ----- kicker / section heads ----- */
+  .kicker {
+    @apply mb-3.5 inline-block font-display text-[12.5px] font-semibold uppercase text-orange;
+    letter-spacing: 0.14em;
+  }
+
+  /* ----- form fields ----- */
+  .field label {
+    @apply mb-1.5 block text-[12.5px] font-semibold text-slate;
+    letter-spacing: 0.01em;
+  }
+  .field input,
+  .field select {
+    @apply w-full rounded-[11px] border-[1.5px] border-line bg-white px-3.5 py-3 font-sans text-[15px] text-ink;
+    transition:
+      border 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .field input:focus,
+  .field select:focus {
+    @apply border-orange outline-none;
+    box-shadow: 0 0 0 3px rgba(244, 122, 31, 0.15);
+  }
+}
+
+/* ----- ROI calculator range slider (orange thumb + orange track fill) ----- */
+.roi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12); /* base track (overridden inline w/ fill gradient) */
+  outline: none;
+  cursor: pointer;
+}
+.roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f47a1f;
+  border: 3px solid #0b2233;
+  box-shadow: 0 0 0 1px rgba(244, 122, 31, 0.5), 0 4px 10px -2px rgba(244, 122, 31, 0.7);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.roi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.roi-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f47a1f;
+  border: 3px solid #0b2233;
+  box-shadow: 0 0 0 1px rgba(244, 122, 31, 0.5), 0 4px 10px -2px rgba(244, 122, 31, 0.7);
+  cursor: pointer;
+}
+.roi-slider::-moz-range-progress {
+  background: #f47a1f;
+  height: 8px;
+  border-radius: 9999px;
+}
+.roi-slider::-moz-range-track {
+  background: rgba(255, 255, 255, 0.12);
+  height: 8px;
+  border-radius: 9999px;
+}
+.roi-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(244, 122, 31, 0.3);
+}
+
+/* ----- pulse dot ----- */
+.pulse {
+  @apply h-2 w-2 rounded-full bg-orange;
+  box-shadow: 0 0 0 0 rgba(244, 122, 31, 0.6);
+  animation: pulseRing 2s infinite;
+}
+
+/* ----- scroll reveal ----- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .pulse {
+    animation: none;
+  }
+}
